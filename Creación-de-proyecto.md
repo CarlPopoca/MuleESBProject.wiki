@@ -18,5 +18,17 @@ Creación de aplicación.
 Pulse en el menú File > New > Mule Project y despues capture:
 
    * El nombre del proyecto, ejemplo MuleESBProject y pulse el botón finish.
-   * 
+
+Configuración de la aplicación.
+
+Hay que seleccionar el JDK 1.8 editando la libreria JRE System Liibrary, realice los siguientes pasos:
+
+   * Dar clic derecho sobre el proyecto > Properties, luego dar clic en la pestaña libraries, después seleccione JRE 
+     System Library y pulse el botón editar.
+   * Pulse el botón Installed JREs... y luego en Search...
+   * Vaya a la ruta del JDK, ejemplo C:\Program Files\Java\jdk1.8.0_201 y pulse enter.
+   * Marque el check del JDK 1.8 y pulse en el botón aplicar y cerrar.
+
+
+ 
 
