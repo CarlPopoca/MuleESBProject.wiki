@@ -73,7 +73,4 @@ Ejecución del web service.
 	* Haga un clic derecho sobre el nombre del proyecto y luego en Run As> Java Application
 
 
-![](C:\Users\Praxis\documents\webservice SOAP.png)
-
-
 
