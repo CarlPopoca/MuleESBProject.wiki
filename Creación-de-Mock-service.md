@@ -21,3 +21,13 @@ Realice los siguientes pasos:
            "suscriptionId":"A001"
 	}
 
+Probar Mock Sevice REST.
+
+Abra una pestaña de navegador, luego pulse en el icono de Postman y realice los siguientes pasos:
+
+	* Introduzca la url http://localhost:8067/getInformation/Success
+        * Seleccione el método POST y pulse en el botón Send.
+
+Debe ver como respuesta el Json que se introdujo.
+
+        
