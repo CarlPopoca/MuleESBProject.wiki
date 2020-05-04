@@ -28,6 +28,8 @@ Hay que seleccionar el JDK 1.8 editando la libreria JRE System Liibrary, realice
    * Pulse el botón Installed JREs... y luego en Search...
    * Vaya a la ruta del JDK, ejemplo C:\Program Files\Java\jdk1.8.0_201 y pulse enter.
    * Marque el check del JDK 1.8 y pulse en el botón aplicar y cerrar.
+   * Pulse el botón de finish.
+
 
 
  
