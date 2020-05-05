@@ -74,5 +74,18 @@ Ejecución del web service.
 
 Creación del archivo wsdl.
 
+
 En un navegador coloque la url del servicio de la siguiente forma http://localhost:8068/webserviceexample/paquete?wsdl copie el contenido y guardelo en un archivo 
 con extensión .wsdl.
+
+Generar el cliente para poder acceder al web service.
+
+Abra un cmd, luego vaya a la ruta ir a la ruta parecida a la siguiente C:\PROYECTOS\webserviceexample\src\main\java  y ejecute el comando:
+
+	wsimport -s . http://localhost:8068/webserviceexample/paquete?wsdl
+
+Se generaran los archivos necesarios para que pueda utilizar los métodos del web service.
+
+Consumir el servicio con una clase cliente.
+
+Agregue una clase PaqueteConsumer con el siguiente contenido:
