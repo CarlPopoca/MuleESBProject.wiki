@@ -8,7 +8,7 @@ Posteriormente debe ir a la pestaña Listener y configurar los siguiente:
 	* Connection configuration: dar clic en el combo y seleccionar crear nueva configuración, luego pulse el botón de la cruz verde y configure los siguiente:
 		* Protocol: HTTP
 		* Host: localhost
-		* Port: 8081
+		* Port: 8065
                 * Base path: mypath
 		Pulsar ok y continuar.
 	* Path: /request
@@ -21,5 +21,5 @@ Configuraremos dos Logger para ver dos formas de como enviar la información al 
 
 Posteriormente vaya a la pestaña Configuration XML y realice los siguiente:
  
-	* En el primer Logger agregue message="parametros #[message.inboundProperties.'http.query.params']"
-	* En el segundo Logger agregue message="otra forma de ver los parametros #[message.toString()]" />
+	* En el primer Logger agregue message="parametros #[attributes.queryParams]"
+	* En el segundo Logger agregue message="otra forma de ver los parametros #[message]" />
