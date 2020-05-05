@@ -8,9 +8,10 @@ Posteriormente debe ir a la pestaña Listener y configurar los siguiente:
 	* Connection configuration: dar clic en el combo y seleccionar crear nueva configuración, luego pulse el botón de la cruz verde y configure los siguiente:
 		* Protocol: HTTP
 		* Host: localhost
-		* Port: 8081 
+		* Port: 8081
+                * Base path: mypath
 		Pulsar ok y continuar.
-	* Path: request
+	* Path: /request
 
 Configuración de elemento Logger.
 
