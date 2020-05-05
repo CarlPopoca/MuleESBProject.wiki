@@ -72,5 +72,7 @@ Ejecución del web service.
 	* Haga un clic derecho sobre el nombre del proyecto y luego en Run As> Maven build
 	* Haga un clic derecho sobre el nombre del proyecto y luego en Run As> Java Application
 
+Creación del archivo wsdl.
 
-
+En un navegador coloque la url del servicio de la siguiente forma http://localhost:8068/webserviceexample/paquete?wsdl copie el contenido y guardelo en un archivo 
+con extensión .wsdl.
