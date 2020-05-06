@@ -66,6 +66,7 @@ Trasnformaremos el monto del response del webservice a un String.
 Debe ir a la Mule Palete y en el buscador escribir transform message, luego con un clic sostenido arrastrelo y acomodelo después del Web Service Consumer.
 
 Vaya a la pestaña de Transform message, y realice lo siguiente:
+
 	* En el lado derecho haga un clic en Define Metadata, luego en la ventana que se despliega realice lo siguiente:
 		Pulse en Add, después escriba monto en Type Id y pulse en Create type.
 		En Type seleccione Simple type y pulse en select.
@@ -106,3 +107,12 @@ Configuración de elemento Invoke static.
 
 Se recibira el monto que proporciona el payload y se pasara como parametro a la clase java creada en el paso anterior para que se devuleva Si en caso de que el monto sea mayor o igual a 1000000,
 de lo contrario devolvera No.
+
+Debe ir a la Mule Palete y en el buscador escribir Invoke static, luego con un clic sostenido arrastrelo y acomodelo después del Logger que muestra el monto.
+
+Vaya a la pestaña del Invoke static, realice los siguientes pasos:
+
+	* Pulse en la lupa, luego escriba el nombre de la clase ValidacionMonto en Select entries, seleccionela y pulse en Ok.
+	* Pulse en las flechas de Method y seleccione el método getInformation.
+	* En Args escriba monto:payload.
+	Nota: El parametro monto del método getInformation recibira el monto que proporciona el payload.
