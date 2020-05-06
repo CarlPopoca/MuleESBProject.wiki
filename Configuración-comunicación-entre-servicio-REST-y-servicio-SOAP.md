@@ -59,10 +59,50 @@ los Logger, después ser transformados en XML y visualizados en el navegador.
          	<return>1000000</return>
       	</web:registrarResponse>
 
+Configuración de elemento Transform message.
+
+Trasnformaremos el monto del response del webservice a un String.
+
+Debe ir a la Mule Palete y en el buscador escribir transform message, luego con un clic sostenido arrastrelo y acomodelo después del Web Service Consumer.
+
+Vaya a la pestaña de Transform message, y realice lo siguiente:
+	* En el lado derecho haga un clic en Define Metadata, luego en la ventana que se despliega realice lo siguiente:
+		Pulse en Add, después escriba monto en Type Id y pulse en Create type.
+		En Type seleccione Simple type y pulse en select.
+	* En el lado izquierdo haga clic en PayLoad y descienda hasta el elemento que devuelve el resultado, con un clic sostenido arrastrelo hacia la derecha 
+	a la Metada monto que creo en el paso anterior.
+
 Configuración de elemento Logger.
 
-Este Logger lo utilizaremos para ver los parametros ya transformados a XML que se envian al Web Service Consumer.
+Este Logger lo utilizaremos para ver el monto.
 
-Debe ir a la Mule Palete y en el buscador escribir Logger, luego con un clic sostenido arrastrelo y acomodelo entre el Transform Message y el Web Service Consumer.
+Debe ir a la Mule Palete y en el buscador escribir Logger, luego con un clic sostenido arrastrelo y acomodelo después del Transform Message del monto.
 
-Vaya a la estaña del Logger y en Message coloque Datos del Payload #[message:payload].
+Vaya a la pestaña del Logger y en Message coloque Monto #[message:payload].
+
+Creación de Clase Java.
+
+En esta Clase se implementara un método que devuelva Si en caso de que el monto sea mayor a 1000000, de lo contrario devolvera No.
+
+Vaya a src/main/java, luego agregue una clase publica con el nombre ValidacionMonto y agregue en la clase el siguiente código:
+
+	package muleesbproject;
+
+	public class ValidacionMonto {
+		public static String getInformation(String monto)
+		{
+			System.out.println(monto);
+			double cantidad = Double.parseDouble(monto);
+			String output = "No";
+		
+			if (cantidad>=1000000)
+				output = "Si";
+		
+			return output;
+		}	
+	}
+
+Configuración de elemento Invoke static.
+
+Se recibira el monto que proporciona el payload y se pasara como parametro a la clase java creada en el paso anterior para que se devuleva Si en caso de que el monto sea mayor o igual a 1000000,
+de lo contrario devolvera No.
