@@ -45,3 +45,24 @@ Debe ir a la Mule Palete y en el buscador escribir transform message, luego con 
 
 Vaya a la pestaña de Transform message, luego en el buscador escriba queryParams, selecccionelo y con un clic sostenido arrastrelo a la derecha debajo del método XML que se especifica (en mi caso es Xml<registrar>) por cada parametro.
 
+Vaya a la pestaña Configuration XML y especifique cada parametro en queryParams, la configuración quedara de la siguiente forma:
+
+	ns0#registrar: {
+		arg0: attributes.queryParams.arg0 as Number,
+		arg1: attributes.queryParams.arg1 as String
+	}
+
+Realice una prueba ejecutando en el navegador la url que configuro en el elemento HTTP, en mi caso es http://localhost:8065/mypath/request?arg0=1234&arg1=hola, el envio de parametros debe pasar por 
+los Logger, después ser transformados en XML y visualizados en el navegador.
+
+	<web:registrarResponse xmlns:web="http://webserviceexample.webservice.com/">
+         	<return>1000000</return>
+      	</web:registrarResponse>
+
+Configuración de elemento Logger.
+
+Este Logger lo utilizaremos para ver los parametros ya transformados a XML que se envian al Web Service Consumer.
+
+Debe ir a la Mule Palete y en el buscador escribir Logger, luego con un clic sostenido arrastrelo y acomodelo entre el Transform Message y el Web Service Consumer.
+
+Vaya a la estaña del Logger y en Message coloque Datos del Payload #[message:payload].
