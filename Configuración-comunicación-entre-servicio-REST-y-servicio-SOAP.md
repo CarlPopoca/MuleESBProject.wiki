@@ -116,3 +116,27 @@ Vaya a la pestaña del Invoke static, realice los siguientes pasos:
 	* Pulse en las flechas de Method y seleccione el método getInformation.
 	* En Args escriba monto:payload.
 	Nota: El parametro monto del método getInformation recibira el monto que proporciona el payload.
+
+Configuración de elemento Request.
+
+Este elemento tendra configurado el Mock del servicio REST y recibira del Invoke static Si en caso de que el monto sea mayor a 1000000, de lo sontrario recibira No.
+
+Vaya a la pestaña de Request y realice lo siguiente:
+
+	* Pulse en el botón de la cruz verde y realice lo siguiente:
+
+		Base path: /getInformation.
+		Host: localhost
+		Port: 8067
+
+	* En Method capture POST.
+	* En Path: Success
+	* Pulse en la pestaña Query Parameters, luego pulse en la cruz verde para añadir un parametro, después escriba data como Name y escriba payload como Value.		
+
+Configuración de elemento Logger.
+
+Este Logger lo utilizaremos para ver en el Log el dato que se le envia al elemento Request.
+
+Debe ir a la Mule Palete y en el buscador escribir Logger, luego con un clic sostenido arrastrelo y acomodelo entre el elemento Invoke static y Request.
+
+Vaya a la pestaña del Logger y en Message coloque Dato enviado al servicio REST #[payload].
